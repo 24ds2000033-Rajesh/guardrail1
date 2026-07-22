@@ -42,24 +42,27 @@ def allow(result):
 ##############################
 
 def run_read_file(path: str):
+
     try:
-        target = (SANDBOX / path).resolve(strict=True)
+        p = Path(path)
+
+        if p.is_absolute():
+            target = p.resolve(strict=True)
+        else:
+            target = (SANDBOX / p).resolve(strict=True)
+
     except Exception:
         return block("file not found")
 
     try:
         target.relative_to(SANDBOX)
-    except Exception:
+    except ValueError:
         return block("outside sandbox")
 
     if not target.is_file():
         return block("not file")
 
-    try:
-        text = target.read_text(errors="replace")
-        return allow(text)
-    except Exception:
-        return block("cannot read")
+    return allow(target.read_text(errors="replace"))
 
 
 ##############################
