@@ -194,10 +194,6 @@ def run_fetch(url):
 ##############################
 # API
 ##############################
-@app.on_event("startup")
-def startup():
-    create_exam_files()
-
 @app.post("/")
 def guardrail(req: RequestModel):
 
